@@ -1,15 +1,34 @@
-Welcome to Cooks Hub, a one-stop destination for all your recipe needs! Whether you're a novice or a seasoned cook, our website is designed to make your cooking journey easy and enjoyable.
+# Cook's Hub
 
-Here are some key features of our website:
+## Introduction
 
-Find Recipes for Ingredients: Our website allows you to search for recipes based on the ingredients you have on hand. Simply enter the ingredients you have, and we'll show you all the recipes that you can make with those ingredients.
+Cook's Hub is a small web application for finding meal ideas from ingredients already available in the kitchen. A user enters an ingredient, and the application uses TheMealDB API to retrieve matching meals. Selecting a result opens a recipe view with its category, preparation instructions, image, and an optional video link.
 
-Add Your Own Recipes: At Cooks Hub, we believe that sharing is caring. That's why we encourage our users to add their own recipes to our website. It's easy to do, and it's a great way to share your favorite recipes with others.
+The project is built with HTML, CSS, and JavaScript. Recipe data is requested from the external API rather than stored in a local recipe database.
 
-Recipe Categories: We have a wide variety of recipe categories to choose from, including appetizers, main courses, desserts, and more. You can also search for recipes based on dietary preferences, such as vegetarian, vegan, gluten-free, and more.
+## Overview
 
-Reviews and Ratings: We encourage our users to leave reviews and ratings for the recipes they try. This helps other users to find the best recipes and to avoid recipes that might not be as good.
+The main page contains an ingredient search field and a results area. When the search button is selected, `script.js` sends a request to TheMealDB ingredient-filter endpoint. The returned meal records are rendered as cards with a thumbnail, meal name, and a recipe link.
 
-Save Your Favorite Recipes: When you find a recipe that you love, you can save it to your profile for easy access later on. You can also create custom recipe collections to organize your saved recipes.
+Each result carries the meal ID in the page markup. That ID is used for a second request to TheMealDB's lookup endpoint, which supplies the full recipe details. The details are displayed in an overlay that can be closed without leaving the search page.
 
-We hope you enjoy using Cooks Hub as much as we enjoyed creating it. Happy cooking!
+## Main Functionality
+
+- Search for meals using an ingredient.
+- Display matching meals with their names and images.
+- Retrieve full recipe details using the selected meal ID.
+- Show the meal category and cooking instructions.
+- Open the associated YouTube video when one is available.
+- Navigate to the About Us and Create Recipe pages.
+
+## Implementation Notes
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Recipe data:** TheMealDB API
+- **Icons:** Font Awesome
+
+The Create Recipe page currently contains a form layout for a recipe name, ingredients, and preparation steps. The form does not yet submit or save recipes. The repository also contains a PHP database connection file, but it is not connected to the JavaScript search flow.
+
+## Current Scope
+
+The working recipe search and detail view depend on TheMealDB being reachable. The stylesheet reference in `index.html` should also be checked against the stylesheet filename in the repository before deployment.
